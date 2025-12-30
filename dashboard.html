@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Ayushman Mitra</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Demo Mode Banner -->
+    <div class="demo-banner">
+        ⚠️ DEMO MODE – Not Real Data | Educational Purpose Only
+    </div>
+
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>🏥 Ayushman Mitra</h1>
+                    <p class="tagline">Your Healthcare Companion</p>
+                </div>
+                <nav class="main-nav">
+                    <button class="nav-btn" onclick="location.href='index.html'">Home</button>
+                    <button class="nav-btn" onclick="location.href='profile.html'">Profile</button>
+                    <button class="nav-btn" onclick="location.href='hospitals.html'">Find Hospitals</button>
+                    <button class="nav-btn" onclick="logout()">Logout</button>
+                </nav>
+                <div class="language-selector">
+                    <select id="languageSelect" onchange="changeLanguage()">
+                        <option value="en">English</option>
+                        <option value="hi">हिंदी</option>
+                        <option value="mr">मराठी</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Dashboard Container -->
+    <div class="container" style="padding: 40px 20px;">
+        <h1>Welcome Back!</h1>
+        <p style="margin-bottom: 30px;">Here's your healthcare dashboard</p>
+
+        <!-- Quick Stats -->
+        <div class="dashboard-stats">
+            <div class="stat-card-dashboard">
+                <div class="stat-icon">🪪</div>
+                <h3 id="cardStatusDash">Not Applied</h3>
+                <p>Card Status</p>
+            </div>
+            <div class="stat-card-dashboard">
+                <div class="stat-icon">🏥</div>
+                <h3 id="selectedHospitalDash">-</h3>
+                <p>Selected Hospital</p>
+            </div>
+            <div class="stat-card-dashboard">
+                <div class="stat-icon">👨‍💼</div>
+                <h3 id="agentStatusDash">-</h3>
+                <p>Agent Support</p>
+            </div>
+            <div class="stat-card-dashboard">
+                <div class="stat-icon">🔔</div>
+                <h3 id="notificationsCountDash">0</h3>
+                <p>Notifications</p>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+            <h2>Quick Actions</h2>
+            <div class="actions-grid">
+                <button class="action-card" onclick="location.href='apply-options.html'">
+                    <div class="action-icon">📝</div>
+                    <h3>Apply for Card</h3>
+                    <p>Start your application</p>
+                </button>
+                <button class="action-card" onclick="location.href='hospitals.html'">
+                    <div class="action-icon">🏥</div>
+                    <h3>Find Hospitals</h3>
+                    <p>Search nearby hospitals</p>
+                </button>
+                <button class="action-card" onclick="location.href='profile.html'">
+                    <div class="action-icon">👤</div>
+                    <h3>My Profile</h3>
+                    <p>View and update profile</p>
+                </button>
+                <button class="action-card" onclick="showAgentSupport()">
+                    <div class="action-icon">👨‍💼</div>
+                    <h3>Call Agent</h3>
+                    <p>Get help from agent</p>
+                </button>
+            </div>
+        </div>
+
+        <!-- Case Timeline -->
+        <div class="case-timeline-section">
+            <h2>Application Timeline</h2>
+            <div id="caseTimeline" class="timeline-container">
+                <!-- Timeline will be loaded here -->
+            </div>
+        </div>
+
+        <!-- Recent Notifications -->
+        <div class="recent-notifications">
+            <h2>Recent Notifications</h2>
+            <div id="recentNotificationsList" class="notifications-list">
+                <p>No recent notifications</p>
+            </div>
+        </div>
+
+        <!-- Hospital Feedback (if hospital visited) -->
+        <div class="feedback-section" id="feedbackSection" style="display: none;">
+            <h2>Hospital Visit Feedback</h2>
+            <p>Please share your experience to help others</p>
+            <button class="btn btn-primary" onclick="showHospitalFeedback()">
+                Submit Feedback
+            </button>
+        </div>
+    </div>
+
+    <!-- Floating Help Button -->
+    <button class="floating-help-btn" onclick="showHelp()">
+        ❓ Need Help?
+    </button>
+
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            if (!currentUser) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            // Load dashboard data
+            loadDashboardData();
+            displayCaseTimeline();
+        });
+
+        function loadDashboardData() {
+            // Load profile to get card status
+            const profile = JSON.parse(localStorage.getItem(`profile_${currentUser.id}`)) || {};
+            if (profile.cardStatus) {
+                document.getElementById('cardStatusDash').textContent = profile.cardStatus;
+            }
+
+            // Load selected hospital
+            const selectedHospital = JSON.parse(localStorage.getItem('selectedHospital'));
+            if (selectedHospital) {
+                document.getElementById('selectedHospitalDash').textContent = selectedHospital.name.substring(0, 20) + '...';
+            }
+
+            // Load notifications count
+            const notifications = JSON.parse(localStorage.getItem(`notifications_${currentUser.id}`)) || [];
+            document.getElementById('notificationsCountDash').textContent = notifications.length;
+        }
+    </script>
+</body>
+</html>
+

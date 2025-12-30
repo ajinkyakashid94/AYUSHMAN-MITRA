@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Ayushman Mitra</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Demo Mode Banner -->
+    <div class="demo-banner">
+        ⚠️ DEMO MODE – Not Real Data | Educational Purpose Only
+    </div>
+
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>🏥 Ayushman Mitra</h1>
+                    <p class="tagline">Admin Panel</p>
+                </div>
+                <nav class="main-nav">
+                    <button class="nav-btn" onclick="location.href='index.html'">Home</button>
+                    <button class="nav-btn" onclick="logout()">Logout</button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Admin Panel -->
+    <div class="container" style="padding: 40px 20px;">
+        <h1>Admin Panel</h1>
+        <p style="margin-bottom: 30px;">Manage hospitals, agents, and system data</p>
+
+        <!-- Impact Stats -->
+        <div class="admin-stats">
+            <div class="stat-card-dashboard">
+                <div class="stat-icon">📝</div>
+                <h3>1,250</h3>
+                <p>Applications Helped</p>
+            </div>
+            <div class="stat-card-dashboard">
+                <div class="stat-icon">🪪</div>
+                <h3>860</h3>
+                <p>Cards Generated</p>
+            </div>
+            <div class="stat-card-dashboard">
+                <div class="stat-icon">👥</div>
+                <h3>430</h3>
+                <p>Offline Users Helped</p>
+            </div>
+            <div class="stat-card-dashboard">
+                <div class="stat-icon">🏥</div>
+                <h3>120</h3>
+                <p>Hospitals Connected</p>
+            </div>
+        </div>
+
+        <!-- Management Sections -->
+        <div class="admin-sections">
+            <div class="admin-section">
+                <h2>Manage Hospitals</h2>
+                <p>Update hospital ratings, approval rates, and status</p>
+                <button class="btn btn-primary" onclick="showHospitalManagement()">
+                    Manage Hospitals
+                </button>
+            </div>
+
+            <div class="admin-section">
+                <h2>Manage States & Cities</h2>
+                <p>Add or update state and city data</p>
+                <button class="btn btn-primary" onclick="showLocationManagement()">
+                    Manage Locations
+                </button>
+            </div>
+
+            <div class="admin-section">
+                <h2>Assign Agents & Volunteers</h2>
+                <p>Assign agents to users and manage volunteer assignments</p>
+                <button class="btn btn-primary" onclick="showAssignmentManagement()">
+                    Manage Assignments
+                </button>
+            </div>
+
+            <div class="admin-section">
+                <h2>View Reports</h2>
+                <p>View overall impact and analytics</p>
+                <button class="btn btn-primary" onclick="showReports()">
+                    View Reports
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        function showHospitalManagement() {
+            alert('Hospital Management: Update ratings, approval rates, and verify hospitals. (Demo Mode)');
+        }
+
+        function showLocationManagement() {
+            alert('Location Management: Add/update states and cities. (Demo Mode)');
+        }
+
+        function showAssignmentManagement() {
+            alert('Assignment Management: Assign agents to users and manage volunteers. (Demo Mode)');
+        }
+
+        function showReports() {
+            alert('Reports: View analytics and impact metrics. (Demo Mode)');
+        }
+    </script>
+</body>
+</html>
+

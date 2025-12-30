@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agent Dashboard - Ayushman Mitra</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Demo Mode Banner -->
+    <div class="demo-banner">
+        ⚠️ DEMO MODE – Not Real Data | Educational Purpose Only
+    </div>
+
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>🏥 Ayushman Mitra</h1>
+                    <p class="tagline">Agent Dashboard</p>
+                </div>
+                <nav class="main-nav">
+                    <button class="nav-btn" onclick="location.href='index.html'">Home</button>
+                    <button class="nav-btn" onclick="logout()">Logout</button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Agent Dashboard -->
+    <div class="container" style="padding: 40px 20px;">
+        <h1>Agent Dashboard</h1>
+        <p style="margin-bottom: 30px;">Manage your assigned users and provide support</p>
+
+        <!-- Agent Info -->
+        <div class="agent-info-card">
+            <h2>Agent Information</h2>
+            <div class="agent-details">
+                <p><strong>Name:</strong> Rajesh Kumar</p>
+                <p><strong>Region:</strong> Maharashtra</p>
+                <p><strong>Status:</strong> <span class="status-chip status-assigned">Active</span></p>
+                <p><strong>Verified:</strong> ✅ Yes</p>
+            </div>
+        </div>
+
+        <!-- Assigned Users -->
+        <div class="assigned-users-section">
+            <h2>Assigned Users</h2>
+            <div id="assignedUsersList" class="users-list">
+                <div class="user-card">
+                    <div class="user-header">
+                        <h3>Demo User 1</h3>
+                        <span class="status-chip status-pending">Pending</span>
+                    </div>
+                    <div class="user-details">
+                        <p>📱 Mobile: 9876543210</p>
+                        <p>🏥 Selected Hospital: Mumbai General Hospital</p>
+                        <p>📅 Assigned: 2024-01-15</p>
+                    </div>
+                    <div class="user-actions">
+                        <select class="status-select" onchange="updateUserStatus(this, 'user1')">
+                            <option value="pending">Pending</option>
+                            <option value="guided">Guided</option>
+                            <option value="closed">Closed</option>
+                        </select>
+                        <button class="btn btn-primary btn-small" onclick="addNote('user1')">Add Note</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="agent-stats">
+            <div class="stat-card-dashboard">
+                <div class="stat-icon">👥</div>
+                <h3>12</h3>
+                <p>Total Assigned</p>
+            </div>
+            <div class="stat-card-dashboard">
+                <div class="stat-icon">⏳</div>
+                <h3>5</h3>
+                <p>Pending</p>
+            </div>
+            <div class="stat-card-dashboard">
+                <div class="stat-icon">✅</div>
+                <h3>7</h3>
+                <p>Completed</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        function updateUserStatus(select, userId) {
+            const status = select.value;
+            showToast(`Status updated to: ${status} (Demo)`, 'success');
+        }
+
+        function addNote(userId) {
+            const note = prompt('Enter note for this user:');
+            if (note) {
+                showToast('Note added successfully! (Demo)', 'success');
+            }
+        }
+    </script>
+</body>
+</html>
+
